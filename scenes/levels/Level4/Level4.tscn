@@ -1,0 +1,318 @@
+[gd_scene load_steps=16 format=3 uid="uid://dheeaor24g2ma"]
+
+[ext_resource type="Texture2D" uid="uid://in70c7loannl" path="res://assets/ui/FongoJ2.jpg" id="1_3wllv"]
+[ext_resource type="FontFile" uid="uid://dobb53qorux6s" path="res://assets/ui_pack/Font/Kenney Future Narrow.ttf" id="1_4bkud"]
+[ext_resource type="Script" uid="uid://dg1u65dvygad8" path="res://scenes/levels/Level4/level_4.gd" id="1_w1ww4"]
+[ext_resource type="Texture2D" uid="uid://bc31b7ygotfcg" path="res://assets/ui/level4/Fondo.jpg" id="2_ymu2p"]
+[ext_resource type="Texture2D" uid="uid://bv654p578dc0e" path="res://assets/ui/level4/Puntuacion.png" id="6_o4ld3"]
+[ext_resource type="Texture2D" uid="uid://bns48hc1xtf10" path="res://assets/ui/level4/Error.png" id="7_jeccv"]
+[ext_resource type="Texture2D" uid="uid://3qnn3qf7urpm" path="res://assets/ui/level4/Timepo.png" id="8_pr2v6"]
+[ext_resource type="Texture2D" uid="uid://cxuffa8yhn3mn" path="res://assets/ui/level4/Volver.png" id="9_u25hi"]
+[ext_resource type="Texture2D" uid="uid://3laoxjacl6vm" path="res://assets/ui/level4/Borrar.png" id="10_ma830"]
+[ext_resource type="Texture2D" uid="uid://e8vhmhruernr" path="res://assets/ui/level4/Vaciar.png" id="11_drimq"]
+[ext_resource type="Texture2D" uid="uid://b8gwjgfvnmd2f" path="res://assets/ui/level4/Comprobar.png" id="12_o1lb5"]
+[ext_resource type="Texture2D" uid="uid://3s8nqqc3jlkc" path="res://assets/ui/level4/Siguiente.png" id="13_7s1v6"]
+[ext_resource type="Texture2D" uid="uid://bcitimx7gr1b2" path="res://assets/ui/level4/PanelResultados.png" id="13_yceqr"]
+[ext_resource type="FontFile" uid="uid://bbvppt0ts2tru" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="14_w1ww4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ysbk"]
+texture = ExtResource("1_3wllv")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w1ww4")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_right = 1200.0
+offset_bottom = 684.0
+texture = ExtResource("2_ymu2p")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="PanelSetup" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 27.0
+offset_right = 35.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7ysbk")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelSetup"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 134.0
+offset_right = 1177.0
+offset_bottom = 257.0
+
+[node name="VBox" type="VBoxContainer" parent="PanelSetup/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelSetup/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_4bkud")
+theme_override_font_sizes/font_size = 80
+text = "Elige LA dificultad"
+
+[node name="Difficulty" type="OptionButton" parent="PanelSetup"]
+layout_mode = 2
+offset_left = 295.0
+offset_top = 247.0
+offset_right = 839.0
+offset_bottom = 303.0
+theme_override_font_sizes/font_size = 25
+item_count = 3
+popup/item_0/text = "Fácil"
+popup/item_0/id = 0
+popup/item_1/text = "Medio"
+popup/item_1/id = 1
+popup/item_2/text = "Dificil"
+popup/item_2/id = 2
+
+[node name="BtnStart" type="Button" parent="PanelSetup"]
+layout_mode = 2
+offset_left = 250.0
+offset_top = 343.0
+offset_right = 506.0
+offset_bottom = 416.0
+theme_override_fonts/font = ExtResource("1_4bkud")
+theme_override_font_sizes/font_size = 30
+text = "Iniciar"
+
+[node name="BtnCancelar" type="Button" parent="PanelSetup"]
+layout_mode = 2
+offset_left = 593.0
+offset_top = 345.0
+offset_right = 868.0
+offset_bottom = 415.0
+theme_override_fonts/font = ExtResource("1_4bkud")
+theme_override_font_sizes/font_size = 30
+text = "Cancelar"
+
+[node name="PanelScore" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 35.0
+offset_right = 183.0
+offset_bottom = 106.0
+texture = ExtResource("6_o4ld3")
+region_rect = Rect2(91.9725, 64.6002, 576.461, 192.154)
+
+[node name="lblScore" type="Label" parent="PanelScore"]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 21.0
+offset_right = 122.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.866565, 0.903905, 0.937237, 1)
+
+[node name="PanelErrores" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 35.0
+offset_right = 415.0
+offset_bottom = 95.0
+texture = ExtResource("7_jeccv")
+region_rect = Rect2(23.0112, 72.1822, 459.498, 196.331)
+
+[node name="lblError" type="Label" parent="PanelErrores"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 15.0
+offset_right = 123.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.866565, 0.903905, 0.937237, 1)
+
+[node name="PanelTiempo" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 579.0
+offset_top = 33.0
+offset_right = 719.0
+offset_bottom = 96.0
+texture = ExtResource("8_pr2v6")
+region_rect = Rect2(23.0112, 72.1822, 459.498, 196.331)
+
+[node name="lblTiempo" type="Label" parent="PanelTiempo"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 15.0
+offset_right = 132.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(0.866565, 0.903905, 0.937237, 1)
+theme_override_font_sizes/font_size = 20
+text = "00"
+
+[node name="Timer" type="Timer" parent="PanelTiempo"]
+
+[node name="btnSiguiente" type="Button" parent="PanelTiempo"]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 544.0
+offset_right = 430.0
+offset_bottom = 594.0
+flat = true
+
+[node name="PanelVolver" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 27.0
+offset_right = 1035.0
+offset_bottom = 90.0
+texture = ExtResource("9_u25hi")
+region_rect = Rect2(59.9357, 170.632, 384.307, 162.913)
+
+[node name="btnVolver" type="Button" parent="PanelVolver"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 18.0
+offset_right = 217.0
+offset_bottom = 83.0
+flat = true
+
+[node name="PanelBorrar" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 575.0
+offset_right = 309.0
+offset_bottom = 632.0
+texture = ExtResource("10_ma830")
+region_rect = Rect2(34.237, 3.85992, 898.109, 250.635)
+
+[node name="btnBorrar" type="Button" parent="PanelBorrar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 8.0
+offset_right = 133.0
+offset_bottom = 55.0
+flat = true
+
+[node name="PanelVaciar" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 572.0
+offset_right = 550.0
+offset_bottom = 635.0
+texture = ExtResource("11_drimq")
+region_rect = Rect2(46.3597, 170.632, 413.548, 183.799)
+
+[node name="btnVaciar" type="Button" parent="PanelVaciar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 5.0
+offset_right = 133.0
+offset_bottom = 55.0
+flat = true
+
+[node name="PanelComprobar" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 617.0
+offset_top = 569.0
+offset_right = 776.0
+offset_bottom = 637.0
+texture = ExtResource("12_o1lb5")
+region_rect = Rect2(179.422, 62.132, 476.207, 156.856)
+
+[node name="btnComprobar" type="Button" parent="PanelComprobar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 5.0
+offset_right = 133.0
+offset_bottom = 55.0
+flat = true
+
+[node name="PanelSiguiente" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 876.0
+offset_top = 572.0
+offset_right = 1035.0
+offset_bottom = 640.0
+texture = ExtResource("13_7s1v6")
+region_rect = Rect2(13.4091, 71.8912, 642.22, 242.281)
+
+[node name="btnSiguiente" type="Button" parent="PanelSiguiente"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 15.0
+offset_right = 153.0
+offset_bottom = 51.0
+flat = true
+
+[node name="PanelPalabraObjetivo" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 163.0
+offset_right = 1084.0
+offset_bottom = 357.0
+theme_override_constants/separation = 25
+
+[node name="PanelLetrasDisponibles" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 426.0
+offset_right = 1047.0
+offset_bottom = 549.0
+
+[node name="PanelResultados" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 285.0
+offset_top = 34.0
+offset_right = 952.0
+offset_bottom = 636.0
+texture = ExtResource("13_yceqr")
+
+[node name="Score" type="Label" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 170.0
+offset_right = 412.0
+offset_bottom = 252.0
+theme_override_fonts/font = ExtResource("14_w1ww4")
+theme_override_font_sizes/font_size = 60
+
+[node name="Errores" type="Label" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 232.0
+offset_right = 420.0
+offset_bottom = 306.0
+theme_override_fonts/font = ExtResource("14_w1ww4")
+theme_override_font_sizes/font_size = 60
+
+[node name="TiempoRestante" type="Label" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 291.0
+offset_right = 553.0
+offset_bottom = 365.0
+theme_override_fonts/font = ExtResource("14_w1ww4")
+theme_override_font_sizes/font_size = 60
+
+[node name="BtnVolverMenu" type="Button" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 397.0
+offset_right = 563.0
+offset_bottom = 454.0
+flat = true
+
+[node name="BtnReintentar" type="Button" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 490.0
+offset_right = 566.0
+offset_bottom = 547.0
+flat = true

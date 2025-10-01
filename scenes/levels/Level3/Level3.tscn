@@ -1,0 +1,254 @@
+[gd_scene load_steps=14 format=3 uid="uid://bfm67k7g60et5"]
+
+[ext_resource type="Script" uid="uid://jtth87n1pqyl" path="res://scenes/levels/Level3/Level3.gd" id="1_f0duf"]
+[ext_resource type="Texture2D" uid="uid://bn5wikav55gux" path="res://assets/ui/Cielo.jpg" id="2_6romb"]
+[ext_resource type="Texture2D" uid="uid://duvvufl2gumbl" path="res://assets/ui/d6bb27ac-c36f-4280-b40a-27307536b81c.png" id="6_dgmii"]
+[ext_resource type="Texture2D" uid="uid://by4e6g64yur5t" path="res://assets/ui/Errores.png" id="7_nc7oo"]
+[ext_resource type="Texture2D" uid="uid://jjljflxxipox" path="res://assets/ui/btnInicio.png" id="8_guhw1"]
+[ext_resource type="Texture2D" uid="uid://c2tjpp5wausp7" path="res://assets/ui/btnVolver.png" id="9_bc26a"]
+[ext_resource type="FontFile" uid="uid://dobb53qorux6s" path="res://assets/ui_pack/Font/Kenney Future Narrow.ttf" id="9_nc7oo"]
+[ext_resource type="AudioStream" uid="uid://dur4u2bdjqiwt" path="res://audio/music/uplifting-pad-texture-113842.ogg" id="10_dgmii"]
+[ext_resource type="Texture2D" uid="uid://b2k17744eiqgb" path="res://assets/ui/Tiempo.png" id="10_yyka3"]
+[ext_resource type="AudioStream" uid="uid://r43gd8xbgxy" path="res://audio/sfx/miss/buzz-buzz-95806.ogg" id="11_nc7oo"]
+[ext_resource type="AudioStream" uid="uid://3bsqsvfkwhng" path="res://audio/sfx/hit/funny-boing-spring-sound-comedy-301692.ogg" id="12_guhw1"]
+[ext_resource type="Texture2D" uid="uid://cu7uj3mq4u660" path="res://assets/ui/PanelR.png" id="12_yyka3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hsusq"]
+texture = ExtResource("12_yyka3")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f0duf")
+
+[node name="Fondo" type="TextureRect" parent="."]
+z_index = -10
+layout_mode = 0
+offset_left = -74.0
+offset_top = -61.0
+offset_right = 1169.0
+offset_bottom = 672.0
+texture = ExtResource("2_6romb")
+stretch_mode = 6
+
+[node name="PanelSetup" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 5.0
+offset_right = 1147.0
+offset_bottom = 659.0
+
+[node name="Label" type="Label" parent="PanelSetup"]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 167.0
+offset_right = 944.0
+offset_bottom = 210.0
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 30
+text = "“Selecciona la dificultad”"
+
+[node name="Difficulty" type="OptionButton" parent="PanelSetup"]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 238.0
+offset_right = 780.0
+offset_bottom = 301.0
+item_count = 3
+popup/item_0/text = "Fácil"
+popup/item_0/id = 0
+popup/item_1/text = "Medio"
+popup/item_1/id = 1
+popup/item_2/text = "Difícil"
+popup/item_2/id = 2
+
+[node name="btnContinuar" type="Button" parent="PanelSetup"]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 343.0
+offset_right = 781.0
+offset_bottom = 419.0
+text = "Continuar"
+
+[node name="Grid" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelResultados" type="Panel" parent="."]
+visible = false
+layout_mode = 2
+offset_left = 221.0
+offset_top = 76.0
+offset_right = 942.0
+offset_bottom = 603.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_hsusq")
+
+[node name="LabelPuntos" type="Label" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 293.0
+offset_right = 273.0
+offset_bottom = 331.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+
+[node name="LabelErrores" type="Label" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 295.0
+offset_right = 459.0
+offset_bottom = 337.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 30
+text = " 0"
+horizontal_alignment = 1
+
+[node name="LabelDificultad" type="Label" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 288.0
+offset_right = 637.0
+offset_bottom = 334.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 25
+text = " -"
+horizontal_alignment = 1
+
+[node name="btnOk" type="TextureButton" parent="PanelResultados"]
+layout_mode = 0
+offset_left = 293.0
+offset_top = 386.0
+offset_right = 483.0
+offset_bottom = 435.0
+
+[node name="TopoTimer" type="Timer" parent="."]
+
+[node name="GameTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PanelScore" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 32.0
+offset_right = 281.0
+offset_bottom = 124.0
+texture = ExtResource("6_dgmii")
+region_rect = Rect2(12.849, 238.816, 1416.09, 584.454)
+
+[node name="ScoreLabel" type="Label" parent="PanelScore"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 33.0
+offset_right = 197.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 25
+clip_text = true
+
+[node name="PanelErrors" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 146.0
+offset_right = 297.0
+offset_bottom = 251.0
+texture = ExtResource("7_nc7oo")
+region_rect = Rect2(12.849, 87.037, 612.142, 246.458)
+
+[node name="ErrorLabel" type="Label" parent="PanelErrors"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 41.0
+offset_right = 193.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 25
+
+[node name="PanelInicio" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 270.0
+offset_right = 681.0
+offset_bottom = 408.0
+texture = ExtResource("8_guhw1")
+region_rect = Rect2(76.6448, 128.859, 371.775, 196.331)
+
+[node name="btnInicio" type="Button" parent="PanelInicio"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 30.0
+offset_right = 226.0
+offset_bottom = 103.0
+flat = true
+
+[node name="PanelVolver" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 891.0
+offset_top = 497.0
+offset_right = 1094.0
+offset_bottom = 600.0
+texture = ExtResource("9_bc26a")
+region_rect = Rect2(76.6448, 141.391, 355.066, 187.976)
+
+[node name="btnVolver" type="Button" parent="PanelVolver"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 14.0
+offset_right = 180.0
+offset_bottom = 81.0
+flat = true
+
+[node name="PanelTiempo" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 890.0
+offset_top = 22.0
+offset_right = 1132.0
+offset_bottom = 119.0
+texture = ExtResource("10_yyka3")
+region_rect = Rect2(3.1499, 82.8594, 593.17, 242.281)
+
+[node name="TimeLabel" type="Label" parent="PanelTiempo"]
+layout_mode = 2
+offset_left = 43.0
+offset_top = 38.0
+offset_right = 219.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_nc7oo")
+theme_override_font_sizes/font_size = 25
+text = "Tiempo: 00"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_dgmii")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+
+[node name="SFXMiss" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_nc7oo")
+volume_db = -40.608
+pitch_scale = 2.85
+bus = &"SFX 2"
+
+[node name="SFXHit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_guhw1")
+volume_db = -29.791
+bus = &"SFX 2"
