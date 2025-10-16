@@ -1,9 +1,13 @@
-[gd_scene load_steps=14 format=3 uid="uid://bfm67k7g60et5"]
+[gd_scene load_steps=18 format=3 uid="uid://bfm67k7g60et5"]
 
 [ext_resource type="Script" uid="uid://jtth87n1pqyl" path="res://scenes/levels/Level3/Level3.gd" id="1_f0duf"]
-[ext_resource type="Texture2D" uid="uid://bn5wikav55gux" path="res://assets/ui/Cielo.jpg" id="2_6romb"]
+[ext_resource type="Texture2D" uid="uid://dbp5r1hycaeqg" path="res://scenes/levels/Level3/Imagenes/Fondo.jpeg" id="2_guhw1"]
+[ext_resource type="Texture2D" uid="uid://dnsyt0kcdo8u" path="res://scenes/levels/Level3/Imagenes/btnFacil.png" id="4_bc26a"]
+[ext_resource type="Texture2D" uid="uid://b7bb2ci3b2mgt" path="res://scenes/levels/Level3/Imagenes/btnMedio.png" id="5_yyka3"]
 [ext_resource type="Texture2D" uid="uid://duvvufl2gumbl" path="res://assets/ui/d6bb27ac-c36f-4280-b40a-27307536b81c.png" id="6_dgmii"]
+[ext_resource type="Texture2D" uid="uid://ssu1i5xn6ok7" path="res://scenes/levels/Level3/Imagenes/btnDificil.png" id="6_hsusq"]
 [ext_resource type="Texture2D" uid="uid://by4e6g64yur5t" path="res://assets/ui/Errores.png" id="7_nc7oo"]
+[ext_resource type="Texture2D" uid="uid://ctrltymkh7wnf" path="res://scenes/levels/Level3/Imagenes/btnVolver.png" id="7_w1m0t"]
 [ext_resource type="Texture2D" uid="uid://jjljflxxipox" path="res://assets/ui/btnInicio.png" id="8_guhw1"]
 [ext_resource type="Texture2D" uid="uid://c2tjpp5wausp7" path="res://assets/ui/btnVolver.png" id="9_bc26a"]
 [ext_resource type="FontFile" uid="uid://dobb53qorux6s" path="res://assets/ui_pack/Font/Kenney Future Narrow.ttf" id="9_nc7oo"]
@@ -30,55 +34,109 @@ z_index = -10
 layout_mode = 0
 offset_left = -74.0
 offset_top = -61.0
-offset_right = 1169.0
-offset_bottom = 672.0
-texture = ExtResource("2_6romb")
+offset_right = 1462.0
+offset_bottom = 963.0
+texture = ExtResource("2_guhw1")
 stretch_mode = 6
 
 [node name="PanelSetup" type="Panel" parent="."]
 layout_mode = 0
 offset_left = -1.0
 offset_top = 5.0
-offset_right = 1147.0
-offset_bottom = 659.0
+offset_right = 1187.0
+offset_bottom = 677.0
 
 [node name="Label" type="Label" parent="PanelSetup"]
 layout_mode = 0
 offset_left = 319.0
-offset_top = 167.0
+offset_top = 70.0
 offset_right = 944.0
 offset_bottom = 210.0
 theme_override_fonts/font = ExtResource("9_nc7oo")
 theme_override_font_sizes/font_size = 30
 text = "“Selecciona la dificultad”"
 
-[node name="Difficulty" type="OptionButton" parent="PanelSetup"]
+[node name="Facil" type="NinePatchRect" parent="PanelSetup"]
 layout_mode = 0
-offset_left = 362.0
-offset_top = 238.0
-offset_right = 780.0
-offset_bottom = 301.0
-item_count = 3
-popup/item_0/text = "Fácil"
-popup/item_0/id = 0
-popup/item_1/text = "Medio"
-popup/item_1/id = 1
-popup/item_2/text = "Difícil"
-popup/item_2/id = 2
+offset_left = 488.0
+offset_top = 183.0
+offset_right = 703.0
+offset_bottom = 292.0
+texture = ExtResource("4_bc26a")
+region_rect = Rect2(197.5, 96.5, 344.5, 175.5)
+patch_margin_bottom = 21
 
-[node name="btnContinuar" type="Button" parent="PanelSetup"]
+[node name="btnFacil" type="Button" parent="PanelSetup/Facil"]
 layout_mode = 0
-offset_left = 367.0
-offset_top = 343.0
-offset_right = 781.0
-offset_bottom = 419.0
-text = "Continuar"
+offset_left = 33.0
+offset_top = 16.0
+offset_right = 162.0
+offset_bottom = 72.0
+flat = true
+
+[node name="Media" type="NinePatchRect" parent="PanelSetup"]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 293.0
+offset_right = 702.0
+offset_bottom = 402.0
+texture = ExtResource("5_yyka3")
+region_rect = Rect2(197.5, 96.5, 344.5, 175.5)
+patch_margin_bottom = 21
+
+[node name="btnMedia" type="Button" parent="PanelSetup/Media"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 16.0
+offset_right = 162.0
+offset_bottom = 72.0
+flat = true
+
+[node name="Dificil" type="NinePatchRect" parent="PanelSetup"]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 415.0
+offset_right = 702.0
+offset_bottom = 524.0
+texture = ExtResource("6_hsusq")
+region_rect = Rect2(197.5, 96.5, 344.5, 175.5)
+patch_margin_bottom = 21
+
+[node name="btnDificil" type="Button" parent="PanelSetup/Dificil"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 16.0
+offset_right = 162.0
+offset_bottom = 72.0
+flat = true
+
+[node name="Volver" type="NinePatchRect" parent="PanelSetup"]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 545.0
+offset_right = 704.0
+offset_bottom = 621.0
+texture = ExtResource("7_w1m0t")
+region_rect = Rect2(169, 28, 430, 110)
+patch_margin_bottom = 21
+
+[node name="btnVolver" type="Button" parent="PanelSetup/Volver"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 16.0
+offset_right = 162.0
+offset_bottom = 52.0
+flat = true
 
 [node name="Grid" type="GridContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -41.0
+offset_top = -52.0
+offset_right = 76.0
+offset_bottom = 445.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -146,6 +204,7 @@ offset_bottom = 435.0
 one_shot = true
 
 [node name="PanelScore" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 57.0
 offset_top = 32.0
@@ -165,6 +224,7 @@ theme_override_font_sizes/font_size = 25
 clip_text = true
 
 [node name="PanelErrors" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 63.0
 offset_top = 146.0
@@ -183,6 +243,7 @@ theme_override_fonts/font = ExtResource("9_nc7oo")
 theme_override_font_sizes/font_size = 25
 
 [node name="PanelInicio" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 395.0
 offset_top = 270.0
@@ -200,6 +261,7 @@ offset_bottom = 103.0
 flat = true
 
 [node name="PanelVolver" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 891.0
 offset_top = 497.0
@@ -217,6 +279,7 @@ offset_bottom = 81.0
 flat = true
 
 [node name="PanelTiempo" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 890.0
 offset_top = 22.0

@@ -54,10 +54,12 @@ var _miss_toggle: bool = false
 @onready var panel_tiempo: Control             = $PanelTiempo
 @onready var time_label: Label                 = $PanelTiempo/TimeLabel
 
-# Panel de setup
+# Panel de setup simplificado
 @onready var panel_setup: Control              = $PanelSetup
-@onready var difficulty_selector: OptionButton = $PanelSetup/Difficulty
-@onready var btn_continue: Button              = $PanelSetup/btnContinuar
+@onready var btn_facil: Button                 = $PanelSetup/Facil/btnFacil
+@onready var btn_media: Button                 = $PanelSetup/Media/btnMedia  
+@onready var btn_dificil: Button               = $PanelSetup/Dificil/btnDificil
+@onready var btn_volver_setup: Button          = $PanelSetup/Volver/btnVolver
 
 # Panel de resultados
 @onready var panel_resultados: Control         = $PanelResultados
@@ -150,25 +152,25 @@ func _ready() -> void:
 	# Conexiones
 	btn_start.pressed.connect(_on_start_pressed)
 	btn_back.pressed.connect(_on_back_pressed)
-	btn_continue.pressed.connect(_on_continue_pressed)
 	btn_ok.pressed.connect(_on_ok_pressed)
+	
+	# Conexiones de los botones de dificultad en el PanelSetup
+	btn_facil.pressed.connect(_on_difficulty_selected.bind("Facil"))
+	btn_media.pressed.connect(_on_difficulty_selected.bind("Medio"))
+	btn_dificil.pressed.connect(_on_difficulty_selected.bind("Dificil"))
+	btn_volver_setup.pressed.connect(_on_back_pressed)
+	
 	spawn_timer.timeout.connect(_on_spawn_timeout)
 	visible_timer.timeout.connect(_on_visible_timeout)
 	game_timer.timeout.connect(_on_game_timeout)
 
 	# Los paneles (NinePatch) no bloquean mouse
-	for p in [panel_inicio, panel_volver, panel_score, panel_errors, panel_tiempo]:
+	for p in [panel_inicio, panel_volver, panel_score, panel_errors, panel_tiempo, panel_setup]:
 		if p:
 			p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	# Dificultades
-	if difficulty_selector.item_count == 0:
-		difficulty_selector.add_item("Facil")
-		difficulty_selector.add_item("Medio")
-		difficulty_selector.add_item("Dificil")
-		difficulty_selector.select(0)
-
-	current_diff_key = difficulty_selector.get_item_text(difficulty_selector.selected).strip_edges()
+	# Configurar dificultad inicial
+	current_diff_key = "Facil"
 	params = DIFFICULTIES.get(current_diff_key, DIFFICULTIES["Facil"]) as Dictionary
 
 	_rebuild_grid_for_difficulty()
@@ -178,11 +180,12 @@ func _ready() -> void:
 	_update_hud()
 	_reset_holes_visual()
 
-	# Estado inicial
+	# Estado inicial - Solo mostrar PanelSetup
 	_set_topbar_visible(false)
 	grid.visible = false
-	panel_setup.visible = true
+	panel_setup.visible = true  # Mostramos solo el panel de selección de dificultad
 	panel_resultados.visible = false
+	panel_inicio.visible = false  # Ocultamos el panel de inicio
 
 	_ui_ready = true
 
@@ -191,15 +194,22 @@ func _notification(what: int) -> void:
 		_update_layout()
 
 # ==============================================================
-# Panel Setup → Continuar
+# Selección de Dificultad
 # ==============================================================
-func _on_continue_pressed() -> void:
-	current_diff_key = difficulty_selector.get_item_text(difficulty_selector.selected).strip_edges()
+func _on_difficulty_selected(difficulty: String) -> void:
+	current_diff_key = difficulty
 	params = DIFFICULTIES.get(current_diff_key, DIFFICULTIES["Facil"]) as Dictionary
+	
+	# Reconstruir grid para la nueva dificultad
+	_rebuild_grid_for_difficulty()
+	
+	# Ocultar PanelSetup y mostrar juego
 	panel_setup.visible = false
 	_set_topbar_visible(true)
 	grid.visible = true
-	_update_layout()
+	
+	# Iniciar juego inmediatamente
+	_on_start_pressed()
 
 # ==============================================================
 # Panel Resultados
@@ -369,10 +379,7 @@ func _finish_session() -> void:
 	_clear_current_mole_visual()
 	_update_hud()
 
-	# Volver a mostrar el panel/botón de Inicio para otra partida
-	panel_inicio.visible = true
-	btn_start.visible = true
-
+	# Mostrar resultados en lugar de volver al inicio
 	_show_results()
 
 # ==============================================================
